@@ -1,0 +1,225 @@
+.job-card{
+  border-radius: 8px;
+  max-width: 831px;
+  width: 100%;
+  border: 1px solid var(--border-primary);
+  padding: 16px;
+  margin-bottom: 24px;
+
+  &:hover {
+    box-shadow: 0 0 5px #00000022;
+  }
+
+  .job-detail {
+    display: flex;
+    align-items: start;
+    gap: 15px;
+    img {border-radius: 4px}
+  }
+  .job-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+  }
+  .job-title {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 8px;
+  
+    h2 {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      letter-spacing: -1.1%;
+    }
+  }
+  .job-date {
+    display: flex;
+    gap: 16px;
+
+    span {
+      display: flex;
+    }
+    span small {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: -0.6%;
+      vertical-align: bottom;
+      color: #52525B;
+    }
+    span img {
+      margin-right: 4px;
+    }
+  }
+  .job-action {
+    display: flex;
+    padding: 0;
+    gap: 12px;
+
+    button, a {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      border: none;
+      border-radius: 2px;
+      padding: 6px 12px;
+      gap: 8px;
+      font-size: 14px;
+    }
+    a {
+      text-decoration: none;
+      background: #FAFAFA;
+      color: #52525B;
+      border: 1px solid var(--border-primary);
+      &:hover {
+        border: 1px solid #3f3f46;
+      }
+    }
+    button {
+      background: #FECDD3;
+      color: #BE123C;
+      border: 1px solid transparent;
+
+      &:hover {
+        border: 1px solid #BE123C;
+      }
+    }
+  }
+}
+
+.job-card.public {
+  border-radius: 4px !important;
+
+  .job-info {
+    gap: 16px !important;
+  }
+  .job-title {
+    position: relative;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+  .job-date {
+    position: absolute;
+    align-items: end;
+    flex-direction: column !important;
+    gap: 10px !important;
+    right: 0;
+
+    span small {
+      letter-spacing: -0.6%;
+      font-size: 12px;
+    }
+  }
+  .short-info {
+    span {
+      margin-bottom: 8px;
+      display: flex;
+    }
+    span p {
+      display: flex;
+      gap: 3px;
+      margin-right: 16px;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 17px;
+      letter-spacing: 0%;
+    }
+  }
+}
+
+.skeleton {
+  .skeleton-image {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    background: #E4E4E7;
+    border-radius: 4px;
+  }
+  .job-title {
+    .skeleton-title {
+      width: 200px;
+      height: 20px;
+      background: #E4E4E7;
+      border-radius: 4px;
+    }
+  }
+  .job-date {
+    display: flex;
+    span {
+      width: 200px;
+      height: 20px;
+      background: #E4E4E7;
+      border-radius: 4px;
+    }
+  }
+  .job-action {
+    .skeleton-button {
+      border-radius: 4px;
+      background: #E4E4E7;
+      height: 36px;
+    }
+    .skeleton-button:nth-child(1) {
+      width: 77px;
+    }
+    .skeleton-button:nth-child(2) {
+      width: 96px;
+    }
+  }
+}
+.skeleton.public {
+  .skeleton-image {
+    width: 96px;
+    height: 96px;
+  }
+  .job-date {
+    display: flex;
+    flex-direction: column;
+    span {
+      width: 200px;
+      height: 20px;
+      background: #E4E4E7;
+      border-radius: 4px;
+    }
+  }
+  .short-info {
+    span {
+      height: 20px;
+      background: #E4E4E7;
+    }
+    span:nth-child(1) {
+      width: 150px;
+    }
+    span:nth-child(2) {
+      width: 120px;
+    }
+  }
+}
+
+.skeleton {
+  .skeleton-image,
+  .skeleton-title,
+  .job-date span,
+  .job-action .skeleton-button,
+  .short-info span {
+    position: relative;
+    overflow: hidden;
+    background: #E4E4E7;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+      );
+      animation: skeleton-loading 1.4s infinite;
+    }
+  }
+}

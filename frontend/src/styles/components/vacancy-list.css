@@ -1,0 +1,70 @@
+.vacancy-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  width: 100%;
+  
+  .header-vacancy-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 43px;
+    max-width: 831px;
+    width: 100%;
+
+    h2 {
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 34px;
+      letter-spacing: -1.9%;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      input {
+        z-index: 1;
+        border-radius: 4px;
+        padding-left: 54px;
+        padding-right: 24px;
+        border: 1px solid var(--border-primary);
+        width: 346px;
+        height: 44px;
+
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: -0.6%;
+      }
+      #search-icon {
+        position: absolute;
+        z-index: 2;
+        left: 24px;
+      }
+    }
+
+  }
+
+  #empty-message-vacancies {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    width: 730px;
+    max-width: 730px;
+  }
+}
+
+.vacancy-list.public {
+  align-items: center;
+  margin-bottom: 48px;
+  gap: 0px !important;
+
+  article, .header-vacancy-list {
+    max-width: 730px !important;
+  }
+  .header-vacancy-list {
+    margin-bottom: 19px;
+  }
+}
